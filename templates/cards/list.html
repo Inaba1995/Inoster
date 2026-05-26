@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}My Cards — LinguaTrack{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>My Cards</h1>
+  <a href="{% url 'card-create' %}" class="btn btn-primary">+ Add Card</a>
+</div>
+
+<form class="row g-2 mb-3" method="get">
+  <div class="col-auto">
+    <select name="level" class="form-select">
+      <option value="">All levels</option>
+      {% for slug, label in levels %}
+        <option value="{{ slug }}" {% if current_level == slug %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-outline-primary" type="submit">Filter</button>
+  </div>
+</form>
+
+<div class="table-responsive">
+  <table class="table table-hover">
+    <thead>
+      <tr>
+        <th>Word</th>
+        <th>Translation</th>
+        <th>Level</th>
+        <th>Next Review</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for card in cards %}
+        <tr>
+          <td>{{ card.word }}</td>
+          <td>{{ card.translation }}</td>
+          <td><span class="badge bg-{% if card.level == 'beginner' %}secondary{% elif card.level == 'intermediate' %}warning{% else %}success{% endif %}">{{ card.get_level_display }}</span></td>
+          <td>{{ card.next_review }}</td>
+          <td>
+            <a href="{% url 'card-edit' card.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+            <form action="{% url 'card-delete' card.pk %}" method="post" class="d-inline">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete?')">Delete</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-muted text-center">No cards yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

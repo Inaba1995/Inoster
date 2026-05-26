@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}{% if card %}Edit{% else %}Add{% endif %} Card — LinguaTrack{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">{% if card %}Edit Card{% else %}Add New Card{% endif %}</h1>
+
+<form method="post">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label">Word (foreign language)</label>
+    <input class="form-control" name="word" value="{{ card.word|default:'' }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Translation</label>
+    <input class="form-control" name="translation" value="{{ card.translation|default:'' }}" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Example sentence</label>
+    <textarea class="form-control" name="example" rows="2">{{ card.example|default:'' }}</textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Note / Comment</label>
+    <textarea class="form-control" name="note" rows="2">{{ card.note|default:'' }}</textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Language</label>
+    <select name="language" class="form-select">
+      <option value="en" {% if card.language == 'en' %}selected{% endif %}>English</option>
+      <option value="es" {% if card.language == 'es' %}selected{% endif %}>Spanish</option>
+      <option value="fr" {% if card.language == 'fr' %}selected{% endif %}>French</option>
+      <option value="de" {% if card.language == 'de' %}selected{% endif %}>German</option>
+      <option value="it" {% if card.language == 'it' %}selected{% endif %}>Italian</option>
+    </select>
+  </div>
+  <button class="btn btn-primary" type="submit">{% if card %}Update{% else %}Create{% endif %}</button>
+  <a href="{% url 'card-list' %}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

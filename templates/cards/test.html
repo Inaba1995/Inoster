@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Test — LinguaTrack{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Multiple Choice Test</h1>
+
+{% if card %}
+  <div class="card mb-4">
+    <div class="card-body text-center">
+      <h2 class="card-title">{{ card.word }}</h2>
+    </div>
+  </div>
+
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="card_id" value="{{ card.pk }}">
+    <div class="row g-2">
+      {% for option in options %}
+        <div class="col-md-6">
+          <button name="answer" value="{{ option }}" class="btn btn-outline-primary w-100 py-3" type="submit">{{ option }}</button>
+        </div>
+      {% endfor %}
+    </div>
+  </form>
+{% else %}
+  <div class="alert alert-info">No cards to test. All done!</div>
+  <a href="{% url 'home' %}" class="btn btn-primary">Back to Dashboard</a>
+{% endif %}
+{% endblock %}

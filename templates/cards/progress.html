@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Progress — LinguaTrack{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Your Progress</h1>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card text-bg-primary">
+      <div class="card-body text-center">
+        <h3 class="mb-0">{{ total }}</h3>
+        <small>Total Cards</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-success">
+      <div class="card-body text-center">
+        <h3 class="mb-0">{{ learned }}</h3>
+        <small>Learned</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-warning">
+      <div class="card-body text-center">
+        <h3 class="mb-0">{{ due }}</h3>
+        <small>Due Today</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-info">
+      <div class="card-body text-center">
+        <h3 class="mb-0">{{ total|add:0 }}</h3>
+        <small>Total Reviews</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<h4>Cards by Level</h4>
+<div class="progress mb-4" style="height:30px;">
+  <div class="progress-bar bg-secondary" style="width:{% widthratio beginner total 1 %}%">{{ beginner }} Beginner</div>
+  <div class="progress-bar bg-warning" style="width:{% widthratio intermediate total 1 %}%">{{ intermediate }} Interm.</div>
+  <div class="progress-bar bg-success" style="width:{% widthratio advanced total 1 %}%">{{ advanced }} Advanced</div>
+</div>
+
+<h4>Recent Review Activity</h4>
+<div class="table-responsive">
+  <table class="table table-sm">
+    <thead>
+      <tr>
+        <th>Card</th>
+        <th>Quality</th>
+        <th>Ease</th>
+        <th>Interval</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+        <tr>
+          <td>{{ log.card.word }}</td>
+          <td>{{ log.quality }}/5</td>
+          <td>{{ log.ease }}</td>
+          <td>{{ log.interval }}d</td>
+          <td>{{ log.reviewed_at|timesince }} ago</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="text-muted">No reviews yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

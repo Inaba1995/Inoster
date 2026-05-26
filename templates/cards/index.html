@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — LinguaTrack{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+  <div class="col-12">
+    <h1>Welcome back, {{ user.username }}!</h1>
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card text-bg-primary">
+      <div class="card-body text-center">
+        <h2 class="card-title mb-0">{{ total }}</h2>
+        <small>Total Cards</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-success">
+      <div class="card-body text-center">
+        <h2 class="card-title mb-0">{{ learned }}</h2>
+        <small>Learned</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-warning">
+      <div class="card-body text-center">
+        <h2 class="card-title mb-0">{{ due_count }}</h2>
+        <small>Due Today</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-bg-info">
+      <div class="card-body text-center">
+        <h2 class="card-title mb-0">{{ total|add:"0"|add:1 }}</h2>
+        <small>Streak</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Quick Actions</div>
+      <div class="card-body d-flex gap-2 flex-wrap">
+        <a href="{% url 'card-create' %}" class="btn btn-primary">+ New Card</a>
+        <a href="{% url 'review' %}" class="btn btn-warning">Review Now</a>
+        <a href="{% url 'test' %}" class="btn btn-info">Take Test</a>
+        <a href="{% url 'progress' %}" class="btn btn-secondary">View Progress</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Due Cards Preview</div>
+      <ul class="list-group list-group-flush">
+        {% for card in due_cards %}
+          <li class="list-group-item d-flex justify-content-between">
+            <span>{{ card.word }}</span>
+            <small class="text-muted">{{ card.translation }}</small>
+          </li>
+        {% empty %}
+          <li class="list-group-item text-muted">All caught up! No cards due.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

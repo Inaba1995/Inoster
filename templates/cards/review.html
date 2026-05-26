@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Review — LinguaTrack{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Review Cards</h1>
+
+{% if card %}
+  <div class="card mb-4">
+    <div class="card-body text-center">
+      <h2 class="card-title">{{ card.word }}</h2>
+      <p class="text-muted mb-2">Think of the translation...</p>
+      <button class="btn btn-outline-secondary" onclick="document.getElementById('answer').style.display='block'">Show Answer</button>
+    </div>
+  </div>
+
+  <div id="answer" style="display:none;" class="card border-success mb-4">
+    <div class="card-body text-center">
+      <h3 class="text-success">{{ card.translation }}</h3>
+      {% if card.example %}<p class="text-muted mt-2">{{ card.example }}</p>{% endif %}
+      {% if card.note %}<small class="text-muted">{{ card.note }}</small>{% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">How well did you know it?</div>
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="card_id" value="{{ card.pk }}">
+        <div class="d-flex gap-2 flex-wrap justify-content-center">
+          <button name="quality" value="0" class="btn btn-outline-danger">Blackout</button>
+          <button name="quality" value="2" class="btn btn-outline-warning">Wrong</button>
+          <button name="quality" value="3" class="btn btn-outline-info">Hard</button>
+          <button name="quality" value="4" class="btn btn-outline-primary">Good</button>
+          <button name="quality" value="5" class="btn btn-outline-success">Perfect</button>
+        </div>
+      </form>
+    </div>
+  </div>
+{% else %}
+  <div class="alert alert-info">No cards due for review. Great job!</div>
+{% endif %}
+{% endblock %}

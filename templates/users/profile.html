@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Profile — LinguaTrack{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-6 mx-auto">
+    <h2 class="mb-4">Profile</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input class="form-control" value="{{ user.username }}" disabled>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input class="form-control" value="{{ user.email|default:'—' }}" disabled>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Telegram ID</label>
+        <input class="form-control" name="telegram_id" value="{{ user.telegram_id|default:'' }}" placeholder="e.g. 123456789">
+      </div>
+      <div class="form-check mb-3">
+        <input class="form-check-input" type="checkbox" name="telegram_notifications" id="tg" {% if user.telegram_notifications %}checked{% endif %}>
+        <label class="form-check-label" for="tg">Receive Telegram reminders</label>
+      </div>
+      <button class="btn btn-primary" type="submit">Save</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
